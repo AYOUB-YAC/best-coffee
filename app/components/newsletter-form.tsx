@@ -14,7 +14,7 @@ export function NewsletterForm() {
   return (
     <form className="newsletter-form" onSubmit={handleSubscribe}>
       <label className="visually-hidden" htmlFor="newsletter-email">
-        Your email address
+        Votre adresse e-mail
       </label>
       <div
         className={`newsletter-input-wrap${submitted ? " newsletter-input-wrap--success" : ""}`}
@@ -25,23 +25,23 @@ export function NewsletterForm() {
           disabled={submitted}
           id="newsletter-email"
           name="email"
-          placeholder="Your email address"
+          placeholder="Votre adresse e-mail"
           required
           type="email"
         />
         <button
-          aria-label={submitted ? "You're on the list" : "Subscribe to our newsletter"}
+          aria-label={submitted ? "Inscription confirmée" : "S’inscrire à notre lettre d’information"}
           disabled={submitted}
           type="submit"
         >
-          {submitted ? "You're on the list" : "Subscribe"}
+          {submitted ? "Inscription confirmée" : "S’inscrire"}
           {!submitted && <Icon name="arrow" />}
         </button>
       </div>
       <p aria-live="polite" className="newsletter-note">
         {submitted
-          ? "Thanks for your interest — lovely things are on their way."
-          : "A little sunshine in your inbox. No spam, ever."}
+          ? "Merci pour votre inscription ! De jolies nouvelles arrivent bientôt."
+          : "Un peu de douceur dans votre boîte mail. Pas de courriers indésirables."}
       </p>
     </form>
   );

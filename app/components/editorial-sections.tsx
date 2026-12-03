@@ -8,26 +8,26 @@ export function Hero() {
         <div className="hero-copy">
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow-line" />
-            A better kind of coffee break
+            Une pause café comme on les aime
           </p>
           <h1 id="hero-title">
-            Find your
+            Trouvez votre
             <br />
-            <span>happy place</span>
+            <span>petit bonheur</span>
             <br />
-            in every cup.
+            dans chaque tasse.
           </h1>
           <p className="hero-description">
-            Beautifully made coffee, thoughtfully sourced, and always served
-            with a little extra warmth.
+            Des cafés préparés avec soin, des grains choisis avec goût et
+            toujours servis avec le sourire.
           </p>
           <div className="hero-actions">
             <a className="button" href="#menu">
-              Discover our menu <Icon name="arrow" />
+              Découvrez notre carte <Icon name="arrow" />
             </a>
             <span className="hero-note">
               <span className="hero-note-stars">★★★★★</span>
-              <span>Loved locally, brewed daily</span>
+              <span>Apprécié ici, préparé chaque jour</span>
             </span>
           </div>
         </div>
@@ -35,7 +35,7 @@ export function Hero() {
         <div aria-hidden="true" className="hero-art">
           <span className="hero-art-orbit hero-art-orbit--one" />
           <span className="hero-art-orbit hero-art-orbit--two" />
-          <span className="hero-art-caption">your daily ritual</span>
+          <span className="hero-art-caption">votre rituel du jour</span>
           <div className="hero-cup-shadow" />
           <div className="hero-cup">
             <span className="hero-cup-latte" />
@@ -50,7 +50,7 @@ export function Hero() {
           <div className="hero-steam hero-steam--two" />
         </div>
       </div>
-      <a aria-label="Scroll to our story" className="hero-scroll" href="#story">
+      <a aria-label="Découvrir notre histoire" className="hero-scroll" href="#story">
         <span />
       </a>
       <span aria-hidden="true" className="hero-bottom-shape" />
@@ -65,30 +65,32 @@ export function StorySection() {
         <div className="story-copy">
           <p className="eyebrow">
             <span className="eyebrow-line" />
-            Our little story
+            Notre histoire
           </p>
           <h2 className="section-title" id="story-title">
-            Discover the
+            Découvrez le
             <br />
-            <em>best coffee</em>
+            <em>meilleur café</em>
             <br />
-            in your day.
+            de votre journée.
           </h2>
           <p className="story-text">
-            We believe a truly good cup can turn an ordinary moment into
-            something special. That’s why we seek out exceptional beans, roast
-            them with care, and make every drink like it’s for a friend.
+            Nous croyons qu’une bonne tasse peut transformer un moment
+            ordinaire en
+            quelque chose de spécial. C’est pourquoi nous choisissons
+            d’excellents grains, les torréfions avec soin et préparons chaque
+            boisson comme pour un ami.
           </p>
-          <p className="story-signature">Good coffee. Good company. Always.</p>
+          <p className="story-signature">Du bon café. De bons moments. Tout simplement.</p>
           <a className="text-link" href="#why-us">
-            A little more about us <Icon name="arrow" />
+            En savoir plus sur nous <Icon name="arrow" />
           </a>
         </div>
 
-        <div aria-label="A freshly prepared cup of coffee" className="story-art" role="img">
+        <div aria-label="Une tasse de café fraîchement préparée" className="story-art" role="img">
           <span aria-hidden="true" className="story-art-sun" />
           <span aria-hidden="true" className="story-art-label">
-            made with <em>heart</em>
+            préparé avec <em>cœur</em>
           </span>
           <div aria-hidden="true" className="story-bean story-bean--one" />
           <div aria-hidden="true" className="story-bean story-bean--two" />
@@ -105,7 +107,7 @@ export function StorySection() {
           <span aria-hidden="true" className="story-art-stamp">
             <span>EST.</span>
             <strong>2024</strong>
-            <span>BREWED WITH LOVE</span>
+            <span>PRÉPARÉ AVEC AMOUR</span>
           </span>
         </div>
       </div>
@@ -121,24 +123,24 @@ export function MorningBanner() {
         <div className="morning-copy">
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow-line" />
-            Make room for a little joy
+            Faites place aux petits plaisirs
           </p>
           <h2 id="morning-title">
-            Get a chance to have an
+            Offrez-vous un
             <br />
-            <em>amazing morning.</em>
+            <em>réveil tout en douceur.</em>
           </h2>
           <p>
-            Your favorite coffee is waiting. Come by, slow down, and let us make
-            your morning.
+            Votre café préféré vous attend. Passez nous voir, prenez votre
+            temps et commencez la journée du bon pied.
           </p>
           <a className="button" href="#menu">
-            Find your new favorite <Icon name="arrow" />
+            Trouvez votre nouveau favori <Icon name="arrow" />
           </a>
         </div>
         <div aria-hidden="true" className="morning-art">
           <span className="morning-art-sun" />
-          <span className="morning-art-caption">slow mornings</span>
+          <span className="morning-art-caption">matins tranquilles</span>
           <span className="morning-art-bean morning-art-bean--one" />
           <span className="morning-art-bean morning-art-bean--two" />
           <span className="morning-art-bean morning-art-bean--three" />

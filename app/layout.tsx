@@ -13,15 +13,15 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Best Coffee | A little cup of lovely",
+  title: "Best Coffee | Un café, un peu de douceur",
   description:
-    "Beautifully made coffee, thoughtfully sourced, and always served with a little extra warmth.",
+    "Des cafés préparés avec soin, des produits choisis avec goût et toujours un accueil chaleureux.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="fr"
       className={`${jakarta.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

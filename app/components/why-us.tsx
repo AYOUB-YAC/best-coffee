@@ -3,23 +3,23 @@ import { Icon } from "./coffee-icon";
 const features = [
   {
     icon: "bean",
-    title: "Supreme beans",
-    text: "Thoughtfully sourced from people who care as much as we do.",
+    title: "Des grains d’exception",
+    text: "Choisis auprès de producteurs aussi passionnés que nous.",
   },
   {
     icon: "leaf",
-    title: "High quality",
-    text: "Beautiful ingredients, handled with care from farm to cup.",
+    title: "Une qualité remarquable",
+    text: "De beaux produits, sélectionnés avec soin jusqu’à votre tasse.",
   },
   {
     icon: "spark",
-    title: "Extraordinary",
-    text: "A little extra craft turns your everyday coffee into a ritual.",
+    title: "Un savoir-faire unique",
+    text: "Le geste juste transforme votre café quotidien en rituel.",
   },
   {
     icon: "wallet",
-    title: "Fairly priced",
-    text: "Lovely coffee and delicious treats, without the fuss.",
+    title: "Des prix tout doux",
+    text: "De bons cafés et de délicieuses douceurs, sans chichi.",
   },
 ] as const;
 
@@ -30,14 +30,14 @@ export function WhyUs() {
         <div className="section-heading section-heading--center">
           <p className="eyebrow">
             <span className="eyebrow-line" />
-            The best bits, every day
+            Le meilleur, chaque jour
           </p>
           <h2 className="section-title" id="why-title">
-            Why are we <em>different?</em>
+            Qu’est-ce qui nous <em>rend uniques ?</em>
           </h2>
           <p className="section-intro">
-            It’s not just the coffee. It’s everything that goes into making you
-            feel right at home.
+            Le café ne fait pas tout. Nous soignons chaque détail pour que vous
+            vous sentiez comme chez vous.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export function WhyUs() {
         </div>
         <div className="why-cta-wrap">
           <a className="button" href="#contact">
-            Come say hello <Icon name="arrow" />
+            Venez nous dire bonjour <Icon name="arrow" />
           </a>
         </div>
       </div>

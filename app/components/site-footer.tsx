@@ -2,10 +2,10 @@ import { Icon } from "./coffee-icon";
 import { NewsletterForm } from "./newsletter-form";
 
 const footerLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Our menu", href: "#menu" },
-  { label: "Our story", href: "#story" },
-  { label: "Why us", href: "#why-us" },
+  { label: "Accueil", href: "#home" },
+  { label: "Notre carte", href: "#menu" },
+  { label: "Notre histoire", href: "#story" },
+  { label: "Pourquoi nous ?", href: "#why-us" },
 ];
 
 export function SiteFooter() {
@@ -16,12 +16,12 @@ export function SiteFooter() {
           <div className="newsletter-copy">
             <p className="eyebrow eyebrow--light">
               <span className="eyebrow-line" />
-              A good thing in your inbox
+              Une bonne nouvelle dans votre boîte mail
             </p>
             <h2>
-              Subscribe for the <em>latest news.</em>
+              Recevez <em>nos dernières nouvelles.</em>
             </h2>
-            <p>Fresh brews, little treats, and notes from our coffee corner.</p>
+            <p>Des nouveautés, des gourmandises et quelques mots de notre café.</p>
           </div>
           <NewsletterForm />
         </div>
@@ -29,18 +29,18 @@ export function SiteFooter() {
 
       <div className="footer-main page-width">
         <div className="footer-brand-column">
-          <a aria-label="Best Coffee home" className="brand brand--footer" href="#home">
+          <a aria-label="Accueil Best Coffee" className="brand brand--footer" href="#home">
             <span className="brand-mark">
               <Icon name="coffee" />
             </span>
             <span className="brand-copy">
               <span className="brand-name">Best Coffee</span>
-              <span className="brand-caption">A little cup of lovely</span>
+              <span className="brand-caption">Un café, un peu de douceur</span>
             </span>
           </a>
           <p>
-            Good coffee brings people together. We’re here for the little
-            moments, the long conversations, and everything in between.
+            Le bon café rassemble. Nous sommes là pour les petits moments, les
+            longues conversations et tout ce qui se trouve entre les deux.
           </p>
           <div className="social-links">
             <a aria-label="Instagram" href="https://www.instagram.com/" rel="noreferrer" target="_blank">
@@ -53,7 +53,7 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-column">
-          <h2>Explore</h2>
+          <h2>À découvrir</h2>
           <ul>
             {footerLinks.map((link) => (
               <li key={link.href}>
@@ -64,15 +64,15 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-column">
-          <h2>Come by</h2>
+          <h2>Nous rendre visite</h2>
           <ul className="footer-contact-list">
             <li>
               <Icon name="pin" />
-              <span>La Marsa, Tunis, Tunisia</span>
+              <span>La Marsa, Tunis, Tunisie</span>
             </li>
             <li>
               <Icon name="clock" />
-              <span>Every day, 8:00 – 20:00</span>
+              <span>Tous les jours, de 8 h à 20 h</span>
             </li>
             <li>
               <Icon name="mail" />
@@ -83,9 +83,9 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-bottom page-width">
-        <span>© Best Coffee. Made with care.</span>
+        <span>© Best Coffee. Préparé avec soin.</span>
         <a href="#home">
-          Back to the top <Icon name="arrow" />
+          Retour en haut <Icon name="arrow" />
         </a>
       </div>
     </footer>

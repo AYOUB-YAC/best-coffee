@@ -6,23 +6,23 @@ import { Icon } from "./coffee-icon";
 const reviews = [
   {
     quote:
-      "The kind of place that remembers your order and somehow makes your coffee taste even better. My new favorite little corner of the day.",
+      "Un endroit où l’on se souvient de votre commande et où le café est toujours encore meilleur. Mon nouveau petit rituel préféré.",
     name: "Amira Ben Salem",
-    role: "A regular since day one",
+    role: "Une habituée depuis le premier jour",
     initials: "AB",
   },
   {
     quote:
-      "Beautiful coffee, genuinely lovely people, and the almond croissant is a very serious reason to get out of bed in the morning.",
+      "Un excellent café, une équipe adorable et un croissant aux amandes qui donne vraiment envie de se lever le matin.",
     name: "Youssef Karray",
-    role: "Coffee & pastry enthusiast",
+    role: "Amateur de café et de pâtisseries",
     initials: "YK",
   },
   {
     quote:
-      "A warm, calm place to pause in the middle of a busy day. You can taste the care in every cup. I always leave a little happier.",
+      "Un lieu chaleureux et paisible où faire une pause dans une journée bien remplie. On sent le soin apporté à chaque tasse. Je repars toujours de meilleure humeur.",
     name: "Nour Trabelsi",
-    role: "A happy neighborhood regular",
+    role: "Une fidèle du quartier",
     initials: "NT",
   },
 ];
@@ -45,16 +45,16 @@ export function Testimonials() {
         <div className="reviews-heading">
           <p className="eyebrow">
             <span className="eyebrow-line" />
-            Kind words from our table
+            Quelques mots de nos clients
           </p>
           <h2 className="section-title" id="reviews-title">
-            Our coffee perfection <em>feedback.</em>
+            Votre avis sur notre café <em>nous est précieux.</em>
           </h2>
           <p className="section-intro">
-            It means the world when you make us part of your day.
+            Merci de nous faire une place dans votre journée.
           </p>
-          <div aria-label="5 out of 5 stars" className="review-stars">
-            ★★★★★ <span>5.0 from our lovely locals</span>
+          <div aria-label="5 étoiles sur 5" className="review-stars">
+            ★★★★★ <span>5,0 — les avis de nos clients</span>
           </div>
         </div>
 
@@ -79,7 +79,7 @@ export function Testimonials() {
           </div>
           <div className="review-controls">
             <button
-              aria-label="Previous review"
+              aria-label="Avis précédent"
               className="review-control"
               onClick={() => showReview(-1)}
               type="button"
@@ -90,7 +90,7 @@ export function Testimonials() {
               0{activeReview + 1} <span>/ 0{reviews.length}</span>
             </span>
             <button
-              aria-label="Next review"
+              aria-label="Avis suivant"
               className="review-control review-control--next"
               onClick={() => showReview(1)}
               type="button"

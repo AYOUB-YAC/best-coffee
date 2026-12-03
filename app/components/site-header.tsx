@@ -4,10 +4,10 @@ import { useState } from "react";
 import { Icon } from "./coffee-icon";
 
 const links = [
-  { label: "Home", href: "#home" },
-  { label: "Menu", href: "#menu" },
-  { label: "Why us", href: "#why-us" },
-  { label: "Reviews", href: "#reviews" },
+  { label: "Accueil", href: "#home" },
+  { label: "La carte", href: "#menu" },
+  { label: "Pourquoi nous ?", href: "#why-us" },
+  { label: "Avis", href: "#reviews" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -18,7 +18,7 @@ export function SiteHeader() {
     <header className="site-header" id="home">
       <div className="header-inner">
         <a
-          aria-label="Best Coffee home"
+          aria-label="Accueil Best Coffee"
           className="brand"
           href="#home"
           onClick={() => setMenuOpen(false)}
@@ -28,11 +28,11 @@ export function SiteHeader() {
           </span>
           <span className="brand-copy">
             <span className="brand-name">Best Coffee</span>
-            <span className="brand-caption">A little cup of lovely</span>
+            <span className="brand-caption">Un café, un peu de douceur</span>
           </span>
         </a>
 
-        <nav aria-label="Main navigation" className="desktop-nav">
+        <nav aria-label="Navigation principale" className="desktop-nav">
           {links.map((link) => (
             <a className="nav-link" href={link.href} key={link.href}>
               {link.label}
@@ -41,12 +41,12 @@ export function SiteHeader() {
         </nav>
 
         <a className="button button--small header-cta" href="#menu">
-          Explore menu <Icon name="arrow" />
+          Découvrir la carte <Icon name="arrow" />
         </a>
 
         <button
           aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
           className="mobile-menu-toggle"
           onClick={() => setMenuOpen((open) => !open)}
           type="button"
@@ -56,7 +56,7 @@ export function SiteHeader() {
       </div>
 
       <nav
-        aria-label="Mobile navigation"
+        aria-label="Navigation mobile"
         className={`mobile-nav${menuOpen ? " mobile-nav--open" : ""}`}
         id="mobile-navigation"
       >
@@ -75,7 +75,7 @@ export function SiteHeader() {
           href="#menu"
           onClick={() => setMenuOpen(false)}
         >
-          Explore the menu
+          Découvrir la carte
         </a>
       </nav>
     </header>

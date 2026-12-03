@@ -7,18 +7,20 @@ import type { MenuItem } from "../page";
 import { Icon } from "./coffee-icon";
 
 const categories = [
-  { label: "All", value: "all" },
-  { label: "Hot Coffee", value: "hot-coffee" },
-  { label: "Iced Coffee", value: "iced-coffee" },
-  { label: "Tea & Matcha", value: "tea" },
-  { label: "Bakery & Pastries", value: "bakery" },
+  { label: "Tout", value: "all" },
+  { label: "Cafés chauds", value: "hot-coffee" },
+  { label: "Cafés glacés", value: "iced-coffee" },
+  { label: "Boissons fraîches", value: "boissons-fraiches" },
+  { label: "Thés & matcha", value: "tea" },
+  { label: "Pâtisseries", value: "bakery" },
 ] as const;
 
 const categoryLabels: Record<string, string> = {
-  "hot-coffee": "Hot coffee",
-  "iced-coffee": "Iced coffee",
-  tea: "Tea & matcha",
-  bakery: "Bakery & pastries",
+  "hot-coffee": "Cafés chauds",
+  "iced-coffee": "Cafés glacés",
+  "boissons-fraiches": "Boissons fraîches",
+  tea: "Thés & matcha",
+  bakery: "Pâtisseries",
 };
 
 export function MenuSection({ items }: { items: MenuItem[] }) {
@@ -38,19 +40,19 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
           <div>
             <p className="eyebrow">
               <span className="eyebrow-line" />
-              Made for your moment
+              Pour accompagner vos moments
             </p>
             <h2 className="section-title" id="menu-title">
-              Coffee, with a little <em>more heart.</em>
+              Du café, avec <em>encore plus de cœur.</em>
             </h2>
           </div>
           <p className="section-intro">
-            From your first sip to your last crumb, find something good to
-            brighten your day.
+            De la première gorgée à la dernière bouchée, trouvez de quoi
+            égayer votre journée.
           </p>
         </div>
 
-        <div aria-label="Filter menu by category" className="category-tabs" role="tablist">
+        <div aria-label="Filtrer la carte par catégorie" className="category-tabs" role="tablist">
           {categories.map((category) => (
             <button
               aria-selected={activeCategory === category.value}
@@ -96,28 +98,28 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
                       </div>
                     )}
                     <span className="menu-category">
-                      {categoryLabels[item.category] ?? "From our menu"}
+                      {categoryLabels[item.category] ?? "À découvrir"}
                     </span>
                     {item.available === false && (
-                      <span className="sold-out-badge">Sold out</span>
+                      <span className="sold-out-badge">Épuisé</span>
                     )}
                   </div>
                   <div className="menu-card-content">
                     <div className="menu-card-title-row">
                       <h3>{item.name}</h3>
                       <p className="menu-price">
-                        {new Intl.NumberFormat("en-TN", {
+                        {new Intl.NumberFormat("fr-TN", {
                           maximumFractionDigits: 2,
                         }).format(item.price)}
                         <span> DT</span>
                       </p>
                     </div>
                     <p className="menu-description">
-                      {item.description || "A little something lovely, made fresh for you."}
+                      {item.description || "Une petite douceur préparée avec soin."}
                     </p>
                     <div className="menu-card-foot">
                       <span className="menu-card-dot" />
-                      {item.available === false ? "Back soon" : "Made with care"}
+                      {item.available === false ? "De retour bientôt" : "Préparé avec soin"}
                     </div>
                   </div>
                 </article>
@@ -129,11 +131,11 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
             <span className="menu-empty-icon">
               <Icon name="coffee" />
             </span>
-            <h3>{items.length === 0 ? "Good things are brewing." : "Nothing in this batch just yet."}</h3>
+            <h3>{items.length === 0 ? "De bonnes choses se préparent." : "Rien dans cette catégorie pour le moment."}</h3>
             <p>
               {items.length === 0
-                ? "Our menu is being prepared. Please check back soon for something delicious."
-                : "Try another category to find your next favorite."}
+                ? "Notre carte se prépare. Revenez bientôt découvrir de nouvelles gourmandises."
+                : "Choisissez une autre catégorie pour trouver votre prochain favori."}
             </p>
             {items.length > 0 && (
               <button
@@ -141,7 +143,7 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
                 onClick={() => setActiveCategory("all")}
                 type="button"
               >
-                See everything <Icon name="arrow" />
+                Voir toute la carte <Icon name="arrow" />
               </button>
             )}
           </div>
