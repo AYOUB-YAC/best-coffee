@@ -68,7 +68,13 @@ export function SiteFooter() {
           <ul className="footer-contact-list">
             <li>
               <Icon name="pin" />
-              <span>La Marsa, Tunis, Tunisie</span>
+              <a
+                href="https://maps.google.com/?q=La+Marsa%2C+Tunis%2C+Tunisie"
+                rel="noreferrer"
+                target="_blank"
+              >
+                La Marsa, Tunis, Tunisie
+              </a>
             </li>
             <li>
               <Icon name="clock" />

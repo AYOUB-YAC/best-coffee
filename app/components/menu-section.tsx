@@ -52,14 +52,13 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
           </p>
         </div>
 
-        <div aria-label="Filtrer la carte par catégorie" className="category-tabs" role="tablist">
+        <div aria-label="Filtrer la carte par catégorie" className="category-tabs">
           {categories.map((category) => (
             <button
-              aria-selected={activeCategory === category.value}
+              aria-pressed={activeCategory === category.value}
               className={`category-tab${activeCategory === category.value ? " category-tab--active" : ""}`}
               key={category.value}
               onClick={() => setActiveCategory(category.value)}
-              role="tab"
               type="button"
             >
               {category.label}
@@ -69,7 +68,7 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
 
         {filteredItems.length > 0 ? (
           <div className="menu-grid">
-            {filteredItems.map((item, index) => {
+            {filteredItems.map((item) => {
               const imageUrl = item.image
                 ? urlFor(item.image).width(720).height(540).fit("crop").url()
                 : null;
@@ -85,8 +84,8 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
                         alt={item.name}
                         className="menu-item-photo"
                         fill
-                        priority={index < 4}
-                        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 25vw"
+                        loading="lazy"
+                        sizes="(max-width: 420px) 84px, (max-width: 760px) 96px, (max-width: 1050px) calc((100vw - 84px) / 2), (max-width: 1224px) calc((100vw - 100px) / 3), 375px"
                         src={imageUrl}
                       />
                     ) : (

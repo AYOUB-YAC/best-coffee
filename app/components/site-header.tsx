@@ -41,11 +41,12 @@ export function SiteHeader() {
         </nav>
 
         <a className="button button--small header-cta" href="#menu">
-          Découvrir la carte <Icon name="arrow" />
+          Voir le menu <Icon name="arrow" />
         </a>
 
         <button
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
           className="mobile-menu-toggle"
           onClick={() => setMenuOpen((open) => !open)}
@@ -57,8 +58,13 @@ export function SiteHeader() {
 
       <nav
         aria-label="Navigation mobile"
+        aria-hidden={!menuOpen}
         className={`mobile-nav${menuOpen ? " mobile-nav--open" : ""}`}
+        inert={!menuOpen}
         id="mobile-navigation"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setMenuOpen(false);
+        }}
       >
         {links.map((link) => (
           <a
@@ -75,7 +81,7 @@ export function SiteHeader() {
           href="#menu"
           onClick={() => setMenuOpen(false)}
         >
-          Découvrir la carte
+          Voir le menu
         </a>
       </nav>
     </header>

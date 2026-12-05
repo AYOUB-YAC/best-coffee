@@ -46,7 +46,7 @@ body:has(.coffee-site) {
 }
 
 .coffee-site {
-  overflow: hidden;
+  overflow-x: clip;
   background: var(--coffee-cream);
   color: var(--coffee-ink);
   font-family: var(--coffee-body);
@@ -942,7 +942,7 @@ body:has(.coffee-site) {
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -1033,7 +1033,7 @@ body:has(.coffee-site) {
   border-radius: 2px;
   background: rgba(255, 250, 242, 0.91);
   color: #60442d;
-  font-size: 7px;
+  font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -1930,6 +1930,10 @@ body:has(.coffee-site) {
     width: min(100% - 40px, 560px);
   }
 
+  .coffee-site button {
+    min-height: 44px;
+  }
+
   .site-header {
     height: 70px;
   }
@@ -1944,18 +1948,25 @@ body:has(.coffee-site) {
   }
 
   .brand-caption {
-    font-size: 7px;
+    display: none;
   }
 
-  .desktop-nav,
-  .header-cta {
+  .desktop-nav {
     display: none;
+  }
+
+  .header-cta {
+    display: inline-flex;
+    min-height: 44px;
+    gap: 7px;
+    padding-inline: 12px;
+    font-size: 9px;
   }
 
   .mobile-menu-toggle {
     display: grid;
-    width: 41px;
-    height: 41px;
+    width: 44px;
+    height: 44px;
     place-items: center;
     border: 1px solid #e9dfd4;
     border-radius: 50%;
@@ -1978,6 +1989,7 @@ body:has(.coffee-site) {
     gap: 0;
     overflow: hidden;
     max-height: 0;
+    visibility: hidden;
     padding-inline: 20px;
     border-bottom: 0 solid #eadfd1;
     background: #faf8f5;
@@ -1986,7 +1998,8 @@ body:has(.coffee-site) {
       max-height 240ms ease,
       opacity 180ms ease,
       padding 240ms ease,
-      border-width 240ms ease;
+      border-width 240ms ease,
+      visibility 0s linear 240ms;
   }
 
   .mobile-nav--open {
@@ -1994,6 +2007,13 @@ body:has(.coffee-site) {
     padding-block: 8px 18px;
     border-bottom-width: 1px;
     opacity: 1;
+    visibility: visible;
+    transition:
+      max-height 240ms ease,
+      opacity 180ms ease,
+      padding 240ms ease,
+      border-width 240ms ease,
+      visibility 0s;
   }
 
   .mobile-nav > a:not(.mobile-nav-cta) {
@@ -2015,7 +2035,7 @@ body:has(.coffee-site) {
 
   .mobile-nav-cta {
     display: inline-flex;
-    min-height: 39px;
+    min-height: 44px;
     align-items: center;
     justify-content: center;
     margin-top: 13px;
@@ -2033,8 +2053,8 @@ body:has(.coffee-site) {
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 0;
-    padding-top: 69px;
-    padding-bottom: 47px;
+    padding-top: 48px;
+    padding-bottom: 42px;
   }
 
   .hero-copy {
@@ -2044,20 +2064,22 @@ body:has(.coffee-site) {
   }
 
   .hero-copy .eyebrow {
-    margin-bottom: 16px;
-    font-size: 8px;
+    margin-bottom: 13px;
+    font-size: 9px;
   }
 
   .hero-copy h1 {
     max-width: 540px;
-    font-size: clamp(52px, 12vw, 76px);
-    letter-spacing: -2px;
+    font-size: clamp(42px, 11vw, 58px);
+    letter-spacing: -1.6px;
+    line-height: 1.04;
   }
 
   .hero-description {
     max-width: 400px;
-    margin: 19px 0 21px;
-    font-size: 10px;
+    margin: 16px 0 19px;
+    font-size: 12px;
+    line-height: 1.7;
   }
 
   .hero-actions {
@@ -2066,13 +2088,13 @@ body:has(.coffee-site) {
   }
 
   .hero-actions .button {
-    min-height: 47px;
+    min-height: 48px;
     padding-inline: 18px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .hero-note {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .hero-art {
@@ -2102,7 +2124,7 @@ body:has(.coffee-site) {
   .menu-section,
   .why-section,
   .reviews-section {
-    padding: 76px 0;
+    padding: 60px 0;
   }
 
   .story-inner {
@@ -2115,15 +2137,17 @@ body:has(.coffee-site) {
   }
 
   .story-copy .section-title {
-    font-size: clamp(41px, 9.5vw, 53px);
+    font-size: clamp(37px, 9vw, 46px);
   }
 
   .story-text {
     max-width: 480px;
+    font-size: 12px;
+    line-height: 1.8;
   }
 
   .story-art {
-    min-height: 360px;
+    min-height: 320px;
   }
 
   .story-cup {
@@ -2138,6 +2162,11 @@ body:has(.coffee-site) {
     display: block;
   }
 
+  .section-intro {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
   .menu-heading .section-title {
     font-size: clamp(36px, 8vw, 44px);
   }
@@ -2148,11 +2177,20 @@ body:has(.coffee-site) {
   }
 
   .category-tabs {
+    position: sticky;
+    z-index: 15;
+    top: 70px;
     flex-wrap: nowrap;
     overflow-x: auto;
-    margin-top: 25px;
-    padding-bottom: 13px;
+    width: calc(100% + 40px);
+    margin: 22px -20px 17px;
+    padding: 9px 20px;
+    border-bottom: 1px solid #eee8e0;
+    background: #fff;
+    box-shadow: 0 7px 12px rgba(48, 32, 19, 0.045);
     scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
   .category-tabs::-webkit-scrollbar {
@@ -2161,23 +2199,77 @@ body:has(.coffee-site) {
 
   .category-tab {
     flex: 0 0 auto;
-    padding-inline: 13px;
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 11px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .menu-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: stretch;
   }
 
   .menu-card-image {
-    height: clamp(160px, 37vw, 240px);
+    height: auto;
+    min-height: 116px;
+    aspect-ratio: 1;
+    align-self: center;
   }
 
   .menu-card-content {
-    padding: 13px 12px 12px;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 14px;
   }
 
   .menu-card-title-row h3 {
-    font-size: 14px;
+    font-size: 16px;
+  }
+
+  .menu-price {
+    font-size: 13px;
+  }
+
+  .menu-price span {
+    font-size: 10px;
   }
 
   .menu-description {
+    min-height: 0;
+    margin: 6px 0 8px;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .menu-card-foot {
+    gap: 7px;
+    padding-top: 7px;
+    font-size: 9px;
+  }
+
+  .menu-category {
+    bottom: 6px;
+    left: 5px;
+    max-width: calc(100% - 10px);
+    padding: 5px 6px;
     font-size: 8px;
+    letter-spacing: 0.2px;
+    text-align: center;
+  }
+
+  .sold-out-badge {
+    top: 5px;
+    right: 5px;
+    padding: 5px 6px;
+    font-size: 7px;
   }
 
   .section-heading--center {
@@ -2207,7 +2299,8 @@ body:has(.coffee-site) {
   }
 
   .feature-card p {
-    font-size: 8px;
+    font-size: 10px;
+    line-height: 1.7;
   }
 
   .morning-banner,
@@ -2291,6 +2384,11 @@ body:has(.coffee-site) {
     bottom: 17px;
   }
 
+  .review-control {
+    width: 44px;
+    height: 44px;
+  }
+
   .newsletter-inner {
     min-height: 0;
     grid-template-columns: 1fr;
@@ -2304,16 +2402,26 @@ body:has(.coffee-site) {
   }
 
   .newsletter-input-wrap {
-    min-height: 49px;
+    min-height: 54px;
     gap: 8px;
-    padding-left: 11px;
+    padding: 4px 5px 4px 11px;
   }
 
   .newsletter-input-wrap button {
-    min-height: 37px;
+    min-height: 44px;
     gap: 6px;
     padding-inline: 10px;
-    font-size: 8px;
+    font-size: 10px;
+  }
+
+  .newsletter-input-wrap input {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .newsletter-note {
+    font-size: 11px;
+    line-height: 1.6;
   }
 
   .footer-main {
@@ -2329,11 +2437,56 @@ body:has(.coffee-site) {
 
   .footer-brand-column > p {
     max-width: 420px;
+    font-size: 12px;
+    line-height: 1.8;
   }
 
   .footer-bottom {
     min-height: 62px;
-    font-size: 7px;
+    font-size: 10px;
+  }
+
+  .footer-bottom a {
+    min-height: 44px;
+  }
+
+  .social-links a {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer-column h2 {
+    font-size: 17px;
+  }
+
+  .footer-column li,
+  .footer-column li a {
+    font-size: 12px;
+  }
+
+  .footer-column li {
+    min-height: 44px;
+  }
+
+  .footer-column li a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .footer-contact-list li {
+    gap: 7px;
+  }
+
+  .footer-contact-list li > .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .text-link {
+    min-height: 44px;
+    gap: 9px;
+    font-size: 11px;
   }
 }
 
@@ -2344,11 +2497,12 @@ body:has(.coffee-site) {
   }
 
   .hero-inner {
-    padding-top: 58px;
+    padding-top: 38px;
+    padding-bottom: 34px;
   }
 
   .hero-copy h1 {
-    font-size: 51px;
+    font-size: clamp(39px, 11vw, 46px);
   }
 
   .hero-actions .button {
@@ -2357,11 +2511,11 @@ body:has(.coffee-site) {
   }
 
   .hero-note {
-    max-width: 100px;
+    max-width: 125px;
   }
 
   .story-art {
-    min-height: 320px;
+    min-height: 290px;
   }
 
   .story-cup {
@@ -2383,19 +2537,12 @@ body:has(.coffee-site) {
     bottom: 12px;
   }
 
-  .menu-grid {
-    gap: 10px;
+  .menu-card {
+    grid-template-columns: 84px minmax(0, 1fr);
   }
 
   .menu-card-image {
-    height: 142px;
-  }
-
-  .menu-category {
-    bottom: 7px;
-    left: 7px;
-    padding: 5px 6px;
-    font-size: 6px;
+    min-height: 108px;
   }
 
   .menu-card-title-row {
@@ -2403,20 +2550,19 @@ body:has(.coffee-site) {
   }
 
   .menu-card-title-row h3 {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .menu-price {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .menu-description {
-    min-height: 45px;
-    margin-bottom: 10px;
+    font-size: 11px;
   }
 
   .menu-card-foot {
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .feature-card {
@@ -2428,7 +2574,7 @@ body:has(.coffee-site) {
   }
 
   .review-stars span {
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .newsletter-input-wrap > .icon {
@@ -2437,7 +2583,7 @@ body:has(.coffee-site) {
   }
 
   .newsletter-input-wrap input {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .footer-main {
@@ -2447,6 +2593,12 @@ body:has(.coffee-site) {
   .footer-bottom {
     align-items: flex-start;
     padding-top: 16px;
+  }
+
+  .category-tabs {
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding-inline: 16px;
   }
 }
 
