@@ -28,9 +28,20 @@ body:has(.coffee-site) {
   font: inherit;
 }
 
-.coffee-site button,
-.coffee-site a {
+.coffee-site :is(button, a, [role="button"]) {
   -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.coffee-site :is(.menu-category, .sold-out-badge) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.coffee-site .footer-contact-list :is(a, span) {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 .coffee-site a {
