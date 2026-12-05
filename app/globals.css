@@ -2210,27 +2210,30 @@ body:has(.coffee-site) {
   }
 
   .menu-card {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
+    display: flex;
     align-items: stretch;
+    gap: 14px;
   }
 
   .menu-card-image {
-    height: auto;
-    min-height: 116px;
-    aspect-ratio: 1;
+    position: relative;
+    width: 96px;
+    height: 116px;
+    flex: 0 0 96px;
     align-self: center;
   }
 
   .menu-card-content {
     display: flex;
     min-width: 0;
+    flex: 1 1 0%;
     flex-direction: column;
     justify-content: center;
-    padding: 12px 14px;
+    padding: 12px 12px 12px 0;
   }
 
   .menu-card-title-row h3 {
+    min-width: 0;
     font-size: 16px;
   }
 
@@ -2258,6 +2261,7 @@ body:has(.coffee-site) {
   .menu-category {
     bottom: 6px;
     left: 5px;
+    z-index: 10;
     max-width: calc(100% - 10px);
     padding: 5px 6px;
     font-size: 8px;
@@ -2538,11 +2542,13 @@ body:has(.coffee-site) {
   }
 
   .menu-card {
-    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
   }
 
   .menu-card-image {
-    min-height: 108px;
+    width: 84px;
+    height: 108px;
+    flex-basis: 84px;
   }
 
   .menu-card-title-row {
