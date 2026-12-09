@@ -49,10 +49,10 @@ export function SiteFooter() {
             longues conversations et tout ce qui se trouve entre les deux.
           </p>
           <div className="social-links">
-            <a aria-label="Instagram" href="https://www.instagram.com/" rel="noreferrer" target="_blank">
+          {/*  <a aria-label="Instagram" href="https://www.instagram.com/" rel="noreferrer" target="_blank">
               <Icon name="instagram" />
-            </a>
-            <a aria-label="Facebook" href="https://www.facebook.com/" rel="noreferrer" target="_blank">
+            </a> */}
+            <a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=100064075023812&locale=fy_NL" rel="noreferrer" target="_blank">
               <Icon name="facebook" />
             </a>
           </div>
@@ -79,7 +79,7 @@ export function SiteFooter() {
             <li>
               <Icon name="pin" />
               <a
-                href="https://maps.google.com/?q=La+Marsa%2C+Tunis%2C+Tunisie"
+                href="https://www.google.com/maps/place/Sousse/@35.8283346,10.6180544,13z/data=!3m1!4b1!4m6!3m5!1s0x130275759ac9d10d:0x698e3915682cef7d!8m2!3d35.8245029!4d10.634584!16zL20vMDN5djZy?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D"
                 rel="noreferrer"
                 target="_blank"
               >
@@ -88,12 +88,15 @@ export function SiteFooter() {
             </li>
             <li>
               <Icon name="clock" />
-              <span>Tous les jours, de 8 h à 20 h</span>
+              <span>Tous les jours, de 8 h à 0 h</span>
             </li>
+            {/*
             <li>
               <Icon name="mail" />
               <a href="mailto:hello@bestcoffee.tn">hello@bestcoffee.tn</a>
             </li>
+            */}
+
           </ul>
         </div>
       </div>
