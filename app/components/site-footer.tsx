@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Icon } from "./coffee-icon";
+import { HomeLink } from "./home-link";
 import { NewsletterForm } from "./newsletter-form";
 
 const footerLinks = [
@@ -29,15 +31,19 @@ export function SiteFooter() {
 
       <div className="footer-main page-width">
         <div className="footer-brand-column">
-          <a aria-label="Accueil Best Coffee" className="brand brand--footer" href="#home">
-            <span className="brand-mark">
-              <Icon name="coffee" />
-            </span>
+          <HomeLink ariaLabel="Accueil Best Coffee" className="brand brand--footer">
+            <Image
+              alt="Best Coffee"
+              className="h-[72px] w-[72px] shrink-0 rounded-full object-contain"
+              height={72}
+              src="/images/logo-footer.png"
+              width={72}
+            />
             <span className="brand-copy">
               <span className="brand-name">Best Coffee</span>
               <span className="brand-caption">Un café, un peu de douceur</span>
             </span>
-          </a>
+          </HomeLink>
           <p>
             Le bon café rassemble. Nous sommes là pour les petits moments, les
             longues conversations et tout ce qui se trouve entre les deux.
@@ -57,7 +63,11 @@ export function SiteFooter() {
           <ul>
             {footerLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
+                {link.href === "#home" ? (
+                  <HomeLink>{link.label}</HomeLink>
+                ) : (
+                  <a href={link.href}>{link.label}</a>
+                )}
               </li>
             ))}
           </ul>
@@ -90,9 +100,9 @@ export function SiteFooter() {
 
       <div className="footer-bottom page-width">
         <span>© Best Coffee. Préparé avec soin.</span>
-        <a href="#home">
+        <HomeLink>
           Retour en haut <Icon name="arrow" />
-        </a>
+        </HomeLink>
       </div>
     </footer>
   );

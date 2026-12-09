@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useState, type MouseEvent } from "react";
 import { Icon } from "./coffee-icon";
+import { HomeLink, scrollToTop } from "./home-link";
 
 const links = [
-  { label: "Accueil", href: "#home" },
+  { label: "Accueil", href: "#home" },  
   { label: "La carte", href: "#menu" },
   { label: "Pourquoi nous ?", href: "#why-us" },
   { label: "Avis", href: "#reviews" },
@@ -14,27 +16,47 @@ const links = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  function handleNavClick(
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) {
+    setMenuOpen(false);
+
+    if (href === "#home") {
+      event.preventDefault();
+      scrollToTop();
+    }
+  }
+
   return (
     <header className="site-header" id="home">
       <div className="header-inner">
-        <a
-          aria-label="Accueil Best Coffee"
+        <HomeLink
+          ariaLabel="Accueil Best Coffee"
           className="brand"
-          href="#home"
-          onClick={() => setMenuOpen(false)}
         >
-          <span className="brand-mark">
-            <Icon name="coffee" />
-          </span>
+          <Image
+            alt="Best Coffee"
+            className="h-[54px] w-[54px] shrink-0 rounded-full object-contain sm:h-[60px] sm:w-[60px]"
+            height={68}
+            priority
+            src="/images/logo.png"
+            width={68}
+          />
           <span className="brand-copy">
             <span className="brand-name">Best Coffee</span>
             <span className="brand-caption">Un café, un peu de douceur</span>
           </span>
-        </a>
+        </HomeLink>
 
         <nav aria-label="Navigation principale" className="desktop-nav">
           {links.map((link) => (
-            <a className="nav-link" href={link.href} key={link.href}>
+            <a
+              className="nav-link"
+              href={link.href}
+              key={link.href}
+              onClick={(event) => handleNavClick(event, link.href)}
+            >
               {link.label}
             </a>
           ))}
@@ -70,7 +92,7 @@ export function SiteHeader() {
           <a
             href={link.href}
             key={link.href}
-            onClick={() => setMenuOpen(false)}
+            onClick={(event) => handleNavClick(event, link.href)}
           >
             {link.label}
             <Icon name="arrow" />

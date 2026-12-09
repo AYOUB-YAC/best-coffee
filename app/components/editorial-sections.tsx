@@ -1,11 +1,25 @@
+import Image from "next/image";
+import storyCoffeeImage from "../../public/images/story-coffee.webp";
 import { Icon } from "./coffee-icon";
+import { RevealOnScroll } from "./reveal-on-scroll";
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="hero-section">
+      <div aria-hidden="true" className="hero-photo">
+        <Image
+          alt=""
+          className="hero-photo-image"
+          fill
+          priority
+          quality={85}
+          sizes="(max-width: 760px) 100vw, 68vw"
+          src="/images/hero-coffee.webp"
+        />
+      </div>
       <div aria-hidden="true" className="hero-grain" />
       <div className="hero-inner page-width">
-        <div className="hero-copy">
+        <RevealOnScroll className="hero-copy">
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow-line" />
             Une pause café comme on les aime
@@ -30,25 +44,7 @@ export function Hero() {
               <span>Apprécié ici, préparé chaque jour</span>
             </span>
           </div>
-        </div>
-
-        <div aria-hidden="true" className="hero-art">
-          <span className="hero-art-orbit hero-art-orbit--one" />
-          <span className="hero-art-orbit hero-art-orbit--two" />
-          <span className="hero-art-caption">votre rituel du jour</span>
-          <div className="hero-cup-shadow" />
-          <div className="hero-cup">
-            <span className="hero-cup-latte" />
-            <span className="hero-cup-logo">B</span>
-            <span className="hero-cup-handle" />
-          </div>
-          <div className="hero-saucer" />
-          <div className="hero-bean hero-bean--one" />
-          <div className="hero-bean hero-bean--two" />
-          <div className="hero-bean hero-bean--three" />
-          <div className="hero-steam hero-steam--one" />
-          <div className="hero-steam hero-steam--two" />
-        </div>
+        </RevealOnScroll>
       </div>
       <a aria-label="Découvrir notre histoire" className="hero-scroll" href="#story">
         <span />
@@ -62,7 +58,7 @@ export function StorySection() {
   return (
     <section aria-labelledby="story-title" className="story-section" id="story">
       <div className="story-inner page-width">
-        <div className="story-copy">
+        <RevealOnScroll className="story-copy">
           <p className="eyebrow">
             <span className="eyebrow-line" />
             Notre histoire
@@ -85,31 +81,20 @@ export function StorySection() {
           <a className="text-link" href="#why-us">
             En savoir plus sur nous <Icon name="arrow" />
           </a>
-        </div>
+        </RevealOnScroll>
 
-        <div aria-label="Une tasse de café fraîchement préparée" className="story-art" role="img">
-          <span aria-hidden="true" className="story-art-sun" />
-          <span aria-hidden="true" className="story-art-label">
-            préparé avec <em>cœur</em>
-          </span>
-          <div aria-hidden="true" className="story-bean story-bean--one" />
-          <div aria-hidden="true" className="story-bean story-bean--two" />
-          <div aria-hidden="true" className="story-bean story-bean--three" />
-          <div aria-hidden="true" className="story-bean story-bean--four" />
-          <div aria-hidden="true" className="story-bean story-bean--five" />
-          <div aria-hidden="true" className="story-cup-shadow" />
-          <div aria-hidden="true" className="story-cup">
-            <span className="story-cup-coffee" />
-            <span className="story-cup-handle" />
-            <span className="story-cup-mark">BC</span>
+        <RevealOnScroll className="story-photo-reveal">
+          <div className="story-art">
+            <Image
+              alt="Une tasse de café fraîchement préparée"
+              className="story-photo-image"
+              fill
+              quality={85}
+              sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1050px) 45vw, 560px"
+              src={storyCoffeeImage}
+            />
           </div>
-          <div aria-hidden="true" className="story-saucer" />
-          <span aria-hidden="true" className="story-art-stamp">
-            <span>EST.</span>
-            <strong>2024</strong>
-            <span>PRÉPARÉ AVEC AMOUR</span>
-          </span>
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );
@@ -117,10 +102,19 @@ export function StorySection() {
 
 export function MorningBanner() {
   return (
-    <section aria-labelledby="morning-title" className="morning-banner">
-      <div aria-hidden="true" className="morning-banner-glow" />
-      <div className="morning-inner page-width">
-        <div className="morning-copy">
+    <section aria-labelledby="morning-title" className="morning-section">
+      <div className="morning-banner page-width">
+        <RevealOnScroll className="morning-photo">
+          <Image
+            alt=""
+            className="morning-photo-image"
+            fill
+            quality={85}
+            sizes="(max-width: 760px) 100vw, 55vw"
+            src="/images/morning-banner.webp"
+          />
+        </RevealOnScroll>
+        <RevealOnScroll className="morning-copy">
           <p className="eyebrow eyebrow--light">
             <span className="eyebrow-line" />
             Faites place aux petits plaisirs
@@ -137,20 +131,7 @@ export function MorningBanner() {
           <a className="button" href="#menu">
             Trouvez votre nouveau favori <Icon name="arrow" />
           </a>
-        </div>
-        <div aria-hidden="true" className="morning-art">
-          <span className="morning-art-sun" />
-          <span className="morning-art-caption">matins tranquilles</span>
-          <span className="morning-art-bean morning-art-bean--one" />
-          <span className="morning-art-bean morning-art-bean--two" />
-          <span className="morning-art-bean morning-art-bean--three" />
-          <span className="morning-art-cup">
-            <span className="morning-art-coffee" />
-            <span className="morning-art-handle" />
-            <span className="morning-art-logo">BC</span>
-          </span>
-          <span className="morning-art-saucer" />
-        </div>
+        </RevealOnScroll>
       </div>
     </section>
   );

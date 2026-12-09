@@ -1,4 +1,5 @@
 import { Icon } from "./coffee-icon";
+import { RevealOnScroll } from "./reveal-on-scroll";
 
 const features = [
   {
@@ -27,7 +28,7 @@ export function WhyUs() {
   return (
     <section aria-labelledby="why-title" className="why-section" id="why-us">
       <div className="page-width">
-        <div className="section-heading section-heading--center">
+        <RevealOnScroll className="section-heading section-heading--center">
           <p className="eyebrow">
             <span className="eyebrow-line" />
             Le meilleur, chaque jour
@@ -39,20 +40,26 @@ export function WhyUs() {
             Le café ne fait pas tout. Nous soignons chaque détail pour que vous
             vous sentiez comme chez vous.
           </p>
-        </div>
+        </RevealOnScroll>
 
         <div className="feature-grid">
           {features.map((feature, index) => (
-            <article className="feature-card" key={feature.title}>
-              <span className={`feature-number feature-number--${index + 1}`}>
-                0{index + 1}
-              </span>
-              <div className="feature-icon">
-                <Icon name={feature.icon} />
-              </div>
-              <h3>{feature.title}</h3>
-              <p>{feature.text}</p>
-            </article>
+            <RevealOnScroll
+              className="feature-reveal"
+              delay={index * 90}
+              key={feature.title}
+            >
+              <article className="feature-card">
+                <span className={`feature-number feature-number--${index + 1}`}>
+                  0{index + 1}
+                </span>
+                <div className="feature-icon">
+                  <Icon name={feature.icon} />
+                </div>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </article>
+            </RevealOnScroll>
           ))}
         </div>
         <div className="why-cta-wrap">
