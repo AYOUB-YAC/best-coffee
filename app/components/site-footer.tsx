@@ -83,7 +83,7 @@ export function SiteFooter() {
                 rel="noreferrer"
                 target="_blank"
               >
-                La Marsa, Tunis, Tunisie
+                Sousse, Tunisie
               </a>
             </li>
             <li>
