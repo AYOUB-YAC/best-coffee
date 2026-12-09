@@ -2,29 +2,96 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import { formatTndPrice } from "@/lib/format-tnd-price";
+import {
+  MENU_CATEGORY_OPTIONS,
+  type LegacyMenuCategory,
+  type MenuCategory,
+} from "@/lib/menu-categories";
 import { urlFor } from "@/sanity/lib/image";
 import type { MenuItem } from "../page";
 import { Icon } from "./coffee-icon";
 
 const categories = [
   { label: "Tout", value: "all" },
-  { label: "Cafés chauds", value: "hot-coffee" },
-  { label: "Cafés glacés", value: "iced-coffee" },
-  { label: "Boissons fraîches", value: "boissons-fraiches" },
-  { label: "Thés & matcha", value: "tea" },
-  { label: "Pâtisseries", value: "bakery" },
+  ...MENU_CATEGORY_OPTIONS,
 ] as const;
 
-const categoryLabels: Record<string, string> = {
-  "hot-coffee": "Cafés chauds",
-  "iced-coffee": "Cafés glacés",
-  "boissons-fraiches": "Boissons fraîches",
-  tea: "Thés & matcha",
-  bakery: "Pâtisseries",
-};
+const categoryLabels = new Map<string, string>(
+  [
+    ...MENU_CATEGORY_OPTIONS.map(({ label, value }) => [value, label] as const),
+    ["hot-coffee", "Cafés chauds"],
+    ["iced-coffee", "Cafés glacés"],
+    ["tea", "Thés & matcha"],
+    ["bakery", "Pâtisseries"],
+  ],
+);
+const pastryCategories = new Set<MenuCategory | LegacyMenuCategory>([
+  "petit-dejeuner",
+  "viennoiserie",
+  "pancake",
+  "bakery",
+]);
+
+function MenuItemCard({ item }: { item: MenuItem }) {
+  const imageUrl = item.image
+    ? urlFor(item.image).width(720).height(540).fit("crop").url()
+    : null;
+  const categoryLabel = categoryLabels.get(item.category) ?? "À découvrir";
+  const isPastry = pastryCategories.has(item.category);
+
+  return (
+    <article
+      className={`menu-card${item.available === false ? " menu-card--sold-out" : ""}`}
+    >
+      <div className="menu-card-image">
+        {imageUrl ? (
+          <Image
+            alt={item.name}
+            className="menu-item-photo"
+            fill
+            loading="lazy"
+            sizes="(max-width: 420px) 84px, (max-width: 760px) 96px, (max-width: 1050px) calc((100vw - 84px) / 2), (max-width: 1224px) calc((100vw - 100px) / 3), 375px"
+            src={imageUrl}
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className={`menu-image-placeholder menu-image-placeholder--${item.category}`}
+          >
+            <Icon name={isPastry ? "spark" : "coffee"} />
+          </div>
+        )}
+        <span className="menu-category">{categoryLabel}</span>
+        {item.available === false && (
+          <span className="sold-out-badge">Épuisé</span>
+        )}
+      </div>
+      <div className="menu-card-content">
+        <div className="menu-card-title-row">
+          <h3>{item.name}</h3>
+          <p className="menu-price">
+            {typeof item.price === "number" && Number.isFinite(item.price)
+              ? formatTndPrice(item.price)
+              : "Prix indisponible"}
+          </p>
+        </div>
+        <p className="menu-description">
+          {item.description || "Une petite douceur préparée avec soin."}
+        </p>
+        <div className="menu-card-foot">
+          <span className="menu-card-dot" />
+          {item.available === false ? "De retour bientôt" : "Préparé avec soin"}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export function MenuSection({ items }: { items: MenuItem[] }) {
-  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [activeCategory, setActiveCategory] = useState<MenuCategory | "all">(
+    "all",
+  );
   const filteredItems = useMemo(
     () =>
       activeCategory === "all"
@@ -32,6 +99,32 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
         : items.filter((item) => item.category === activeCategory),
     [activeCategory, items],
   );
+  const isCrepeView = activeCategory === "all" || activeCategory === "crepes";
+  const crepeItems = isCrepeView
+    ? filteredItems.filter((item) => item.category === "crepes")
+    : [];
+  const otherItems = isCrepeView
+    ? filteredItems.filter((item) => item.category !== "crepes")
+    : filteredItems;
+  const crepeGroups = [
+    {
+      label: "Sucrées",
+      items: crepeItems.filter((item) => item.crepeSubcategory === "sucre"),
+    },
+    {
+      label: "Salées",
+      items: crepeItems.filter((item) => item.crepeSubcategory === "salee"),
+    },
+    {
+      label: "Type à préciser",
+      items: crepeItems.filter(
+        (item) =>
+          item.crepeSubcategory !== "sucre" &&
+          item.crepeSubcategory !== "salee",
+      ),
+    },
+  ];
+  const hasVisibleItems = otherItems.length > 0 || crepeItems.length > 0;
 
   return (
     <section aria-labelledby="menu-title" className="menu-section" id="menu">
@@ -56,7 +149,7 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
           {categories.map((category) => (
             <button
               aria-pressed={activeCategory === category.value}
-              className={`category-tab${activeCategory === category.value ? " category-tab--active" : ""}`}
+              className={`category-tab select-none min-h-[44px]${activeCategory === category.value ? " category-tab--active" : ""}`}
               key={category.value}
               onClick={() => setActiveCategory(category.value)}
               type="button"
@@ -66,65 +159,33 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
           ))}
         </div>
 
-        {filteredItems.length > 0 ? (
-          <div className="menu-grid">
-            {filteredItems.map((item) => {
-              const imageUrl = item.image
-                ? urlFor(item.image).width(720).height(540).fit("crop").url()
-                : null;
-
-              return (
-                <article
-                  className={`menu-card${item.available === false ? " menu-card--sold-out" : ""}`}
-                  key={item._id}
-                >
-                  <div className="menu-card-image">
-                    {imageUrl ? (
-                      <Image
-                        alt={item.name}
-                        className="menu-item-photo"
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 420px) 84px, (max-width: 760px) 96px, (max-width: 1050px) calc((100vw - 84px) / 2), (max-width: 1224px) calc((100vw - 100px) / 3), 375px"
-                        src={imageUrl}
-                      />
-                    ) : (
-                      <div
-                        aria-hidden="true"
-                        className={`menu-image-placeholder menu-image-placeholder--${item.category}`}
-                      >
-                        <Icon name={item.category === "bakery" ? "spark" : "coffee"} />
-                      </div>
-                    )}
-                    <span className="menu-category">
-                      {categoryLabels[item.category] ?? "À découvrir"}
-                    </span>
-                    {item.available === false && (
-                      <span className="sold-out-badge">Épuisé</span>
-                    )}
-                  </div>
-                  <div className="menu-card-content">
-                    <div className="menu-card-title-row">
-                      <h3>{item.name}</h3>
-                      <p className="menu-price">
-                        {new Intl.NumberFormat("fr-TN", {
-                          maximumFractionDigits: 2,
-                        }).format(item.price)}
-                        <span> DT</span>
-                      </p>
+        {hasVisibleItems ? (
+          <>
+            {otherItems.length > 0 && (
+              <div className="menu-grid">
+                {otherItems.map((item) => (
+                  <MenuItemCard item={item} key={item._id} />
+                ))}
+              </div>
+            )}
+            {crepeGroups.map(
+              (group) =>
+                group.items.length > 0 && (
+                  <section
+                    aria-label={`Crêpes ${group.label.toLowerCase()}`}
+                    className="menu-subcategory"
+                    key={group.label}
+                  >
+                    <h3 className="menu-subcategory-title">{group.label}</h3>
+                    <div className="menu-grid">
+                      {group.items.map((item) => (
+                        <MenuItemCard item={item} key={item._id} />
+                      ))}
                     </div>
-                    <p className="menu-description">
-                      {item.description || "Une petite douceur préparée avec soin."}
-                    </p>
-                    <div className="menu-card-foot">
-                      <span className="menu-card-dot" />
-                      {item.available === false ? "De retour bientôt" : "Préparé avec soin"}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                  </section>
+                ),
+            )}
+          </>
         ) : (
           <div className="menu-empty">
             <span className="menu-empty-icon">

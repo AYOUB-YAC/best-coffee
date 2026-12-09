@@ -581,7 +581,7 @@ body:has(.coffee-site) {
 }
 
 .category-tab {
-  min-height: 35px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid transparent;
   border-radius: 30px;
@@ -590,6 +590,7 @@ body:has(.coffee-site) {
   cursor: pointer;
   font-size: 9px;
   font-weight: 600;
+  white-space: nowrap;
   transition:
     color 160ms ease,
     background 160ms ease,
@@ -616,6 +617,18 @@ body:has(.coffee-site) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+}
+
+.menu-subcategory {
+  margin-top: 30px;
+}
+
+.menu-subcategory-title {
+  margin: 0 0 14px;
+  color: var(--coffee-ink);
+  font-family: var(--coffee-display);
+  font-size: 25px;
+  font-weight: 600;
 }
 
 .menu-card {

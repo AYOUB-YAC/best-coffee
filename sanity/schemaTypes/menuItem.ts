@@ -1,4 +1,6 @@
 import { defineField, defineType } from 'sanity'
+import { formatTndPrice } from '../../lib/format-tnd-price'
+import { MENU_CATEGORY_OPTIONS } from '../../lib/menu-categories'
 
 export const menuItemType = defineType({
   name: 'menuItem',
@@ -19,18 +21,34 @@ export const menuItemType = defineType({
       type: 'string',
       description: 'Choisissez la catégorie qui apparaîtra sur la carte.',
       options: {
+        list: MENU_CATEGORY_OPTIONS.map(({ label, value }) => ({
+          title: label,
+          value,
+        })),
+        layout: 'radio',
+      },
+      initialValue: 'boissons-chaudes',
+      validation: (rule) =>
+        rule.required().error('Veuillez choisir une catégorie.'),
+    }),
+    defineField({
+      name: 'crepeSubcategory',
+      title: 'Type de crêpe',
+      type: 'string',
+      options: {
         list: [
-          { title: 'Cafés chauds', value: 'hot-coffee' },
-          { title: 'Cafés glacés', value: 'iced-coffee' },
-          { title: 'Boissons fraîches', value: 'boissons-fraiches' },
-          { title: 'Thés & matcha', value: 'tea' },
-          { title: 'Pâtisseries', value: 'bakery' },
+          { title: 'Sucrées', value: 'sucre' },
+          { title: 'Salées', value: 'salee' },
         ],
         layout: 'radio',
       },
-      initialValue: 'hot-coffee',
+      hidden: ({ document }) => document?.category !== 'crepes',
       validation: (rule) =>
-        rule.required().error('Veuillez choisir une catégorie.'),
+        rule.custom((value, context) =>
+          context.document?.category === 'crepes' && !value
+            ? 'Veuillez choisir Sucrées ou Salées.'
+            : true,
+        ),
     }),
     defineField({
       name: 'price',
@@ -72,22 +90,30 @@ export const menuItemType = defineType({
       title: 'name',
       price: 'price',
       category: 'category',
+      crepeSubcategory: 'crepeSubcategory',
       available: 'available',
       media: 'image',
     },
-    prepare({ title, price, category, available, media }) {
-      const categories: Record<string, string> = {
+    prepare({ title, price, category, crepeSubcategory, available, media }) {
+      const categories: Record<string, string> = Object.fromEntries(
+        MENU_CATEGORY_OPTIONS.map(({ label, value }) => [value, label]),
+      )
+      Object.assign(categories, {
         'hot-coffee': 'Cafés chauds',
         'iced-coffee': 'Cafés glacés',
-        'boissons-fraiches': 'Boissons fraîches',
         tea: 'Thés & matcha',
         bakery: 'Pâtisseries',
-      }
+      })
       const details = [
         categories[category] || 'Catégorie non renseignée',
-        price != null ? `${price} DT` : 'Prix non renseigné',
+        category === 'crepes' && crepeSubcategory
+          ? crepeSubcategory === 'sucre'
+            ? 'Sucrées'
+            : 'Salées'
+          : null,
+        typeof price === 'number' ? formatTndPrice(price) : 'Prix non renseigné',
         available === false ? 'Épuisé' : 'Disponible',
-      ]
+      ].filter(Boolean)
 
       return {
         title,

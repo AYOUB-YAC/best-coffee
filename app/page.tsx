@@ -7,14 +7,17 @@ import { MenuSection } from "./components/menu-section";
 import { Testimonials } from "./components/testimonials";
 import { WhyUs } from "./components/why-us";
 import { SiteFooter } from "./components/site-footer";
-
-
+import type {
+  LegacyMenuCategory,
+  MenuCategory,
+} from "@/lib/menu-categories";
 
 export type MenuItem = {
   _id: string;
   name: string;
-  category: string;
-  price: number;
+  category: MenuCategory | LegacyMenuCategory;
+  crepeSubcategory?: "sucre" | "salee" | null;
+  price?: number | null;
   description?: string;
   available?: boolean;
   image?: SanityImageSource | null;
@@ -24,6 +27,7 @@ const menuItemsQuery = `*[_type == "menuItem"] | order(category asc, name asc) {
   _id,
   name,
   category,
+  crepeSubcategory,
   price,
   description,
   available,
