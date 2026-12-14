@@ -92,6 +92,7 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
   const [activeCategory, setActiveCategory] = useState<MenuCategory | "all">(
     "all",
   );
+  const [showAll, setShowAll] = useState(false);
   const filteredItems = useMemo(
     () =>
       activeCategory === "all"
@@ -99,13 +100,17 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
         : items.filter((item) => item.category === activeCategory),
     [activeCategory, items],
   );
+  const displayedItems =
+    activeCategory === "all" && !showAll
+      ? filteredItems.slice(0, 6)
+      : filteredItems;
   const isCrepeView = activeCategory === "all" || activeCategory === "crepes";
   const crepeItems = isCrepeView
-    ? filteredItems.filter((item) => item.category === "crepes")
+    ? displayedItems.filter((item) => item.category === "crepes")
     : [];
   const otherItems = isCrepeView
-    ? filteredItems.filter((item) => item.category !== "crepes")
-    : filteredItems;
+    ? displayedItems.filter((item) => item.category !== "crepes")
+    : displayedItems;
   const crepeGroups = [
     {
       label: "Sucrées",
@@ -151,7 +156,10 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
               aria-pressed={activeCategory === category.value}
               className={`category-tab select-none min-h-[44px]${activeCategory === category.value ? " category-tab--active" : ""}`}
               key={category.value}
-              onClick={() => setActiveCategory(category.value)}
+              onClick={() => {
+                setActiveCategory(category.value);
+                setShowAll(false);
+              }}
               type="button"
             >
               {category.label}
@@ -185,6 +193,25 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
                   </section>
                 ),
             )}
+            {activeCategory === "all" &&
+              !showAll &&
+              filteredItems.length > 6 && (
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    marginTop: 24,
+                  }}
+                >
+                  <button
+                    className="button"
+                    onClick={() => setShowAll(true)}
+                    type="button"
+                  >
+                    Voir tout
+                  </button>
+                </div>
+              )}
           </>
         ) : (
           <div className="menu-empty">
@@ -200,7 +227,10 @@ export function MenuSection({ items }: { items: MenuItem[] }) {
             {items.length > 0 && (
               <button
                 className="text-link menu-reset"
-                onClick={() => setActiveCategory("all")}
+                onClick={() => {
+                  setActiveCategory("all");
+                  setShowAll(false);
+                }}
                 type="button"
               >
                 Voir toute la carte <Icon name="arrow" />
